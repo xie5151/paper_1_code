@@ -16,8 +16,8 @@ from matplotlib.patches import Circle
 DASHSCOPE_API_KEY = "sk-fba66d331d824c36ae5ff30960c93aea"
 dashscope.api_key = DASHSCOPE_API_KEY
 
-START_POINT =(1.8,-1.0,0)
-END_POINT =(-2.2,-1.8,90)
+START_POINT =(-1.0,-1.0,0)
+END_POINT =(0.5,2.0,90)
 
 # 长墙(5m)：Wall0/Wall2/Wall3/Wall4 | 短墙(1m)：其余8根
 WALLS = [
@@ -196,7 +196,7 @@ def get_llm_path():
 请从以下障碍信息中提取环境数据：
 {obstacle_info}
 
-任务：规划从起点A(1.8,-1.0,0)到终点B(-2.2,-1.8,90)的平滑避障路径
+任务：规划从起点A(-1.0,-1.0,0)到终点B(0.5,2.0,90)的平滑避障路径
 核心要求：
 1. 路径点必须避开所有墙体和圆柱，无任何碰撞，严格遵守安全距离0.2m
 2. 路径点步长最大0.1米，保证机器人运动平滑
@@ -263,9 +263,7 @@ def interpolate_path(path_points, step=0.1):
             y = y0 + factor * (y1 - y0)
             smooth_path.append((round(x, 3), round(y, 3)))
     rospy.loginfo(f"插值后得到{len(smooth_path)}个平滑路径点")
-    rospy.loginfo("\n========== 平滑后的最终路径点 ==========")
-    for i, p in enumerate(smooth_path):
-        rospy.loginfo(f"点 {i}: ({p[0]:.3f}, {p[1]:.3f})")
+
     return smooth_path
 
 # -------------------------- 里程计回调：获取机器人实时位姿 --------------------------
@@ -302,7 +300,6 @@ def path_to_gazebo_vel(path_points):
         # 到达当前路径点，切换下一个
         if dist_to_target < 0.1:
             path_idx += 1
-            rospy.loginfo(f"到达路径点{path_idx-1}/{len(path_points)-1}")
             continue
 
         # 计算目标朝向，归一化到[-pi, pi]
