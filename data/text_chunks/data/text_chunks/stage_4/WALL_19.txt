@@ -1,3 +1,0 @@
-障碍物13
-name: Wall_19, type: wall, pose: (1.91128, 0.4632), shape: box, size: (1, 0.15, 0.5), rotation: 0°
-description: 这是turtlebot3_plaza场景的次级围墙，长方体木质结构，尺寸1m×0.15m×0.5m，位于坐标(1.91128, 0.4632)无旋转，为静态不可穿越障碍，构成场景内部隔断。

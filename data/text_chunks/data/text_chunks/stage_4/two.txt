@@ -1,3 +1,0 @@
-障碍物2
-name: obstacle_2, type: cylinder, pose: (-2, -2), radius: 0.12, height: 0.25
-description: 这是一个位于坐标(-2, -2)的圆柱体障碍物，半径0.12米，高度0.25米，搭载插件，具备碰撞检测属性，是turtlebot3_plaza场景中机器人路径规划必须避开的障碍。
