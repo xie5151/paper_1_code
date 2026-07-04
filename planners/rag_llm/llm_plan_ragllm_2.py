@@ -241,7 +241,6 @@ def parse_path(raw_path):
         return None
     
     parsed = [(float(x), float(y)) for x, y in points]
-    rospy.loginfo(f"解析到路径点数量：{len(parsed)}")
     return parsed
 
 # -------------------------- 路径平滑 --------------------------
