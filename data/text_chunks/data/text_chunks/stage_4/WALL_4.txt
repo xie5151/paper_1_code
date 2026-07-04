@@ -1,0 +1,3 @@
+障碍物6
+name: Wall_4, type: wall, pose: (0, -2.425), shape: box, size: (5, 0.15, 0.5), rotation: 180°
+description: 这是turtlebot3_plaza场景的主围墙之一，长方体木质结构，尺寸5m×0.15m×0.5m，位于坐标(0, -2.425)且旋转180°，为静态不可穿越障碍，构成场景物理边界。
